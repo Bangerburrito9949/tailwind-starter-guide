@@ -2,10 +2,8 @@
 
 Code examples for my POS technical paper.
 
-## Setup
-
 ```sh
-cd examples/task-app
+cd TailwindCSS/examples/task-app
 npm ci
 npm run dev
 ```
