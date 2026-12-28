@@ -137,7 +137,6 @@ Throughout this guide, we will cover the following topics:
 * Creating layouts using Flexbox and Grid
 * Building responsive websites
 * Working with hover effects, transitions and animations
-* Implementing dark mode
 * Customising Tailwind CSS
 * Building a small web application
 * Using Tailwind CSS beyond the web with NativeWind
@@ -145,4 +144,7 @@ Throughout this guide, we will cover the following topics:
 To follow along with this guide, you should have a basic
 understanding of HTML, CSS and JavaScript. No previous
 experience with Tailwind CSS is required.
+
+You can find the code examples for this guide on GitHub. +
+https://github.com/Bangerburrito9949/tailwind-starter-guide
 

@@ -47,6 +47,8 @@ title_page:
     font_size: 10
 toc:
   align: left
+  line_height: 1.25
+  font_size: 10
   background_image: image:Page.svg[pdfwidth=100%]
 page:
   layout: portrait

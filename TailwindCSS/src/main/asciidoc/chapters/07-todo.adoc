@@ -1,0 +1,63 @@
+== Building a Small Web Application
+
+In Chapter 3 we styled a card for a single task. We can reuse that
+card for a simple to-do app. All we need to enter for each task
+is a title, a subject and a due date.
+
+.Our to-do app with two open tasks
+image::todo.png[Form and two task cards,pdfwidth=95%]
+
+=== The Form
+
+On a phone we want the input fields below each other. On wider screens
+we can fit the whole form in one row.
+
+[source,html]
+----
+include::../../../../examples/task-app/todo/index.html[lines=23,indent=0]
+----
+
+We start with `flex-col` and switch to `md:flex-row` at 768 px.
+Since the button has no label above it, we use `md:items-end` to
+line it up with the bottom of the input fields.
+
+We also use `flex-1` on the label around the task input. This way
+the field for the title takes up the space left in the row.
+
+<<<
+
+=== Reusing the Task Card
+
+In Chapter 3 we used `mx-auto max-w-sm` to centre a single card.
+Now we centre the whole app with `mx-auto max-w-3xl` and let the
+grid handle the width of each card.
+
+[source,html]
+----
+include::../../../../examples/task-app/todo/index.html[lines=47..48,indent=0]
+----
+
+With `md:grid-cols-2` we get two cards per row on wider screens.
+For each task we create a `<div>` and give it the same border,
+rounded corners and padding as in Chapter 3.
+
+[source,javascript]
+----
+include::../../../../examples/task-app/todo/tasks.js[lines=16..26,indent=0]
+----
+
+We fill in the subject, title and due date and add the card to the grid.
+
+=== Completing a Task
+
+When we click "Mark as done", the card disappears from the list.
+If we tick "Show completed", we can see it again with the title crossed out.
+
+[source,javascript]
+----
+include::../../../../examples/task-app/todo/tasks.js[lines=29..31,indent=0]
+----
+
+`classList.toggle()` adds `line-through` to completed tasks and removes it when we reopen them.
+
+We save our tasks in `localStorage` so they're still there after a page reload.

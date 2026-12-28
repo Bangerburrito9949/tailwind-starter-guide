@@ -1,0 +1,34 @@
+== Customising Tailwind CSS
+
+=== Custom Breakpoints
+
+In Chapter 4 our grid switched to four columns at 768 px.
+Let's say we want to switch at 896 px, halfway between `md:`
+and `lg:`. In CSS we'd use `@media (min-width: 56rem)`.
+
+In `@theme` we can add our own https://tailwindcss.com/docs/responsive-design[breakpoint] called `tablet`.
+Like Tailwind, we use `rem`. At a default font size of 16 px, `56rem` equals 896 px.
+
+[source,css]
+----
+include::../../../../examples/task-app/customising/style.css[]
+----
+
+We can now use `tablet:grid-cols-4` without changing the default `md:` breakpoint.
+
+[source,html]
+----
+include::../../../../examples/task-app/customising/index.html[lines=10..15,indent=0]
+----
+
+=== Custom Spacing and Colours
+
+`--spacing-box` sets both the gap (`gap-box`) and padding (`p-box`) to 18 px.
+
+With `--color-school` set to the red from Chapter 3, `text-school` turns all four numbers red.
+
+=== Changing Default Values
+
+Setting `--radius-lg` to `12px` changes the radius of every element
+that uses `rounded-lg`. To change just one box, we'd use `rounded-[12px]`
+on that box instead.

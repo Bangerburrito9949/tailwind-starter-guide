@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hover effects and animations</title>
+    <link rel="stylesheet" href="/src/style.css">
+  </head>
+  <body class="p-6">
+    <button class="rounded-lg px-4 py-2
+                   bg-blue-600 text-white hover:bg-blue-800
+                   transition-colors duration-300 cursor-pointer">
+      Add task
+    </button>
+
+    <div class="mt-8 grid w-fit grid-cols-2 items-center gap-6">
+      <code>animate-spin</code>
+      <div class="size-6 rounded-full border-2 border-t-transparent
+                  animate-spin"></div>
+
+      <code>animate-pulse</code>
+      <div class="h-4 w-24 rounded bg-slate-400 animate-pulse"></div>
+
+      <code>animate-ping</code>
+      <div class="size-3 rounded-full bg-blue-600 animate-ping"></div>
+
+      <code>animate-bounce</code>
+      <div class="text-2xl animate-bounce hover:animate-none">&darr;</div>
+    </div>
+  </body>
+</html>

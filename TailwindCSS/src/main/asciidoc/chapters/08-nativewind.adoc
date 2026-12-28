@@ -1,0 +1,21 @@
+== NativeWind in React Native
+
+https://www.nativewind.dev/docs[NativeWind] is a separate library that lets us use Tailwind classes in React Native.
+For example, we can write `className="font-semibold"` instead of
+`style={{ fontWeight: '600' }}` for our task title.
+
+With https://www.nativewind.dev/docs/getting-started/installation[NativeWind set up], we can reuse most of the classes from Chapter 3.
+We replace the `<div>` with a `View` and use `Text` for the subject,
+title and due date.
+
+[source,jsx]
+----
+include::../../../../examples/nativewind/TaskCard.jsx[]
+----
+
+Without `self-start`, the blue background of our POS label would
+stretch across the card. We want it to end just after the text.
+
+For the button we use `Pressable`. The background gets darker while
+we press it (`active:bg-blue-800`). We put `text-white` on the
+`Text` inside the button. Tapping it switches the label to "Reopen task".

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My tasks</title>
+    <link rel="stylesheet" href="/src/style.css">
+    <script type="module" src="./tasks.js"></script>
+  </head>
+  <body class="p-5">
+    <main class="mx-auto max-w-3xl py-5">
+      <header class="flex items-center justify-between">
+        
+        <h1 class="text-3xl font-bold">My tasks</h1>
+
+        <label class="flex items-center gap-2 text-sm cursor-pointer">
+          <input type="checkbox" class="accent-blue-700">
+          Show completed
+        </label>
+
+      </header>
+
+      <form class="mt-6 flex flex-col gap-3 md:flex-row md:items-end">
+        <label class="flex flex-1 flex-col gap-1">
+
+          Task
+
+          <input name="task" required maxlength="80" pattern=".*\S.*"
+            class="rounded-lg border border-gray-300 p-2">
+        </label>
+        <label class="flex flex-col gap-1 md:w-32">
+          Subject
+          <input  name="subject" required maxlength="16" pattern=".*\S.*"
+            class="rounded-lg border border-gray-300 p-2">
+        </label>
+        <label class="flex flex-col gap-1 ">
+          Due date
+
+          <input name="due" type="date" required
+            class="min-w-0 rounded-lg border border-gray-300 p-2 cursor-pointer">
+        </label>
+        <button class="rounded-full bg-blue-700 px-6 py-2 text-white transition-colors hover:bg-blue-800 cursor-pointer">
+          Add task
+
+        </button>
+      </form>
+      <section class="mt-8 grid gap-5 md:grid-cols-2">
+      </section>
+      <p id="empty" hidden>No open tasks.</p>
+    </main>
+  </body>
+</html>

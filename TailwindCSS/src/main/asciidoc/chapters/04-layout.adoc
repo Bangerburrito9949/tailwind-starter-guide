@@ -1,0 +1,79 @@
+== Layout and Responsive Design
+
+=== Flexbox
+
+Instead of writing `display: flex` in our CSS file, we add `flex` to
+the parent element.
+
+[source,css]
+----
+main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+----
+
+[source,html]
+----
+include::../../../../examples/task-app/flexbox/index.html[lines=11..16,indent=0]
+----
+
+`align-items: center` becomes `items-center` and
+`justify-content: space-between` becomes `justify-between`.
+For `flex-direction: column` we would add `flex-col`.
+
+=== Grid
+
+For two equally wide columns we use `grid` and `grid-cols-2`.
+With the default spacing scale, `gap-4` gives us a gap of `1rem`.
+
+[source,css]
+----
+main {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+----
+
+[source,html]
+----
+include::../../../../examples/task-app/grid/index.html[lines=11..16,indent=0]
+----
+
+To add a third column, we simply change `grid-cols-2` to `grid-cols-3`.
+
+<<<
+
+=== Responsive Design
+
+To show all four boxes in one row on wider screens, we'd usually
+add a media query to our CSS.
+
+[source,css]
+----
+@media (min-width: 48rem) {
+  main {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+----
+
+In Tailwind we just put a https://tailwindcss.com/docs/responsive-design[breakpoint] like `md:` or `lg:`
+before the utility class. By default, `md:` starts at `48rem`
+(usually 768 px) and `lg:` at `64rem` (usually 1024 px).
+
+We only need to change the opening `<main>` tag. We keep `grid-cols-2`
+and add `md:grid-cols-4` to switch to four columns at the `md` breakpoint.
+
+[source,html]
+----
+include::../../../../examples/task-app/layout/index.html[lines=11,indent=0]
+----
+
+.At 520 px, the boxes take up two rows.
+image::layout-narrow.png[Two columns at 520 pixels,pdfwidth=65%]
+
+.At 800 px, all four boxes fit in one row.
+image::layout-wide.png[Four columns at 800 pixels,pdfwidth=100%]

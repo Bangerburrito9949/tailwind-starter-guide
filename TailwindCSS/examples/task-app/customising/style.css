@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+@theme {
+  --breakpoint-tablet: 56rem;
+  --spacing-box: 18px;
+  --color-school: #ac0e31;
+  --radius-lg: 12px;
+}

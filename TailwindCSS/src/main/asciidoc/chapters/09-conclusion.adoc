@@ -1,0 +1,16 @@
+== Conclusion
+
+We started this guide with a simple "Add task" button and ended up
+building a small to-do app. With NativeWind, we even got to reuse
+many of the same classes for our task card in React Native.
+
+For me, the biggest advantage of Tailwind CSS is how much faster
+I can work. If I want to change the colour of a button or add some
+padding, I can do it right there in my HTML file. I don't have to
+keep switching between my HTML and CSS files.
+
+I still think it's important to understand CSS well because it's
+the basis of Tailwind. For example, knowing how Flexbox works makes
+it much easier to decide which classes to use. Writing my own CSS
+also gives me more control over the smaller details, although most
+of the time the utility classes are all I need.

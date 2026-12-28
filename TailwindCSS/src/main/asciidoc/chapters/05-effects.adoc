@@ -1,0 +1,89 @@
+== Hover Effects, Transitions and Animations
+
+=== Hover Effects
+
+To change the background colour of our "Add task" button when we
+hover over it, we'd usually use `:hover` in CSS.
+
+[source,css]
+----
+button:hover {
+  background-color: var(--color-blue-800);
+}
+----
+
+In Tailwind we put `hover:` before the utility class.
+So with `bg-blue-600 hover:bg-blue-800`, the button gets a darker
+shade of blue when we move the mouse over it.
+
+=== Transitions
+
+So far the colour changes instantly. To make the change take
+300 milliseconds, we'd add the following line to our `button` rule.
+
+[source,css]
+----
+transition: background-color 300ms;
+----
+
+In Tailwind we use `transition-colors` and `duration-300`.
+We add both classes without `hover:` so the colour also fades
+back when we move the mouse away.
+
+[source,html]
+----
+include::../../../../examples/task-app/effects/index.html[lines=10..14,indent=0]
+----
+
+<<<
+
+=== Animations
+
+Our transition runs when the button changes colour. An animation
+can start as soon as the page loads and repeat on its own.
+
+To make a loading spinner rotate once every second, we'd usually
+use `@keyframes` in CSS.
+
+[source,css]
+----
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.spinner { animation: spin 1s linear infinite; }
+----
+
+In Tailwind we just add `animate-spin` to the element we want to rotate.
+
+[source,html]
+----
+include::../../../../examples/task-app/effects/index.html[lines=18..19,indent=0]
+----
+
+`border-t-transparent` leaves a gap so we can see the circle turn.
+
+While our tasks are loading, we can show a grey bar for each task.
+`animate-pulse` makes the bar fade in and out.
+
+[source,html]
+----
+include::../../../../examples/task-app/effects/index.html[lines=22,indent=0]
+----
+
+For a new notification we can use `animate-ping`. The dot grows
+and fades away, then starts again at its original size.
+
+[source,html]
+----
+include::../../../../examples/task-app/effects/index.html[lines=25,indent=0]
+----
+
+With `animate-bounce` we can make an arrow move up and down to
+show that there's more content further down the page.
+
+[source,html]
+----
+include::../../../../examples/task-app/effects/index.html[lines=28,indent=0]
+----
+
+`hover:animate-none` stops the arrow from bouncing while we hover over it.

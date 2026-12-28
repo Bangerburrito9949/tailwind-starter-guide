@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Task status</title>
+    <link rel="stylesheet" href="/src/style.css">
+  </head>
+  <body class="p-6">
+    <button class="cursor-pointer rounded-lg px-4 py-2 text-white"></button>
+    <script>
+      const button = document.querySelector('button')
+      let done = false
+
+      function updateButton() {
+        button.classList.toggle('bg-violet-700', !done)
+        button.classList.toggle('bg-emerald-700', done)
+        button.textContent = done ? 'Done' : 'Mark as done'
+      }
+
+      button.onclick = () => {
+        done = !done
+        updateButton()
+      }
+      updateButton()
+    </script>
+  </body>
+</html>

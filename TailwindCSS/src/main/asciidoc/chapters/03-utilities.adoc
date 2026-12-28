@@ -49,8 +49,7 @@ Padding is the space between the content of an element and its border.
 Margin is the space outside the border. In Tailwind we use `p-` for
 padding and `m-` for margin.
 
-We can also specify a direction. For example, `px-2` adds padding on
-the left and right, while `py-1` adds padding at the top and bottom.
+`px-2` adds padding on the left and right, `py-1` at the top and bottom.
 
 [source,html]
 ----
@@ -67,11 +66,11 @@ For exactly 10 pixels, we use `px-[10px]`.
 
 === Sizing
 
-We use `w-` for the width of an element and `h-` for its height.
-For example, `w-1/2` takes up half the available width and `w-full`
-takes up all of it. We can also use a fixed value like `h-[40px]`.
+We use `w-` for width and `h-` for height. For example, `w-1/2` takes up
+half the available width. For an exact height, we can put an
+*arbitrary value* in square brackets, like `h-[37px]`.
 
-[source,html]
+[source,html,options="autofit"]
 ----
 include::../../../../examples/task-app/utilities.html[lines=18..20,indent=0]
 ----
@@ -81,3 +80,41 @@ https://tailwindcss.com/docs/max-width[maximum width] is `24rem` (`max-w-sm`).
 
 .Task card with a full-width button
 image::task-card.png[Task card with a full-width button,pdfwidth=47%]
+
+<<<
+
+=== Borders and Shadows
+
+To change the colour of a border, we use a class like `border-blue-300`,
+as we saw in Section 3.1. But with that class alone, we won't see a
+border. We've only set its colour.
+
+To give it a width, we use `border` for one pixel, `border-2` for two
+pixels or `border-4` for four pixels. If we only want a border on one
+side, we can use `border-t` (top), `border-l` (left), `border-r` (right)
+or `border-b` (bottom).
+
+[source,html]
+----
+<button class="border-2 border-blue-300 rounded-lg px-4 py-2">
+  Add task
+</button>
+----
+
+We use `rounded-` to round the corners. The larger the radius,
+the rounder the corners get. With `rounded-full`, we set the maximum
+border radius. A `<div>` with equal width and height becomes a circle
+and a rectangular button gets fully rounded ends.
+
+.Different border widths and corner radii
+image::borders.png[Comparison of border widths and rounded corners,pdfwidth=100%]
+
+We can also use classes like `shadow-sm`, `shadow-md` and `shadow-lg`
+to add a shadow to an element.
+
+[source,html]
+----
+<div class="rounded-lg border border-gray-200 p-4 shadow-sm">
+  Finish Technical Paper
+</div>
+----
