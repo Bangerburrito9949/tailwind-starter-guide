@@ -1,0 +1,102 @@
+== Installation and Setup
+
+What happens if we copy the "Add task" button from the previous chapter
+into an empty HTML file and open it in our browser?
+We get a plain button. Our browser has no idea what the utility classes means
+until we load a stylesheet that defines it.
+
+In this chapter, we'll set up Tailwind CSS 4 and get our blue button
+to show up in the browser.
+
+=== Prerequisites
+
+We'll use https://vite.dev/guide/[Vite] to run our website locally.
+Whenever we save a change, Vite updates the page in our browser.
+To run Vite, we need https://nodejs.org/en/download[Node.js].
+
+
+Open a new terminal and run both commands to check the installation.
+
+[source,shell]
+----
+node -v
+npm -v
+----
+
+Both commands should print a version number.
+
+=== Creating a Project with Vite
+
+Open the folder where you want to keep your projects and run the
+following commands in your terminal.
+
+[source,shell]
+----
+npm create vite@latest task-app -- --template vanilla --no-interactive
+cd task-app
+----
+
+If npm asks you to install `create-vite`, press `y` and then Enter.
+The `vanilla` template gives us a basic website without a framework.
+
+=== Installing Tailwind CSS
+
+For our project we need Tailwind CSS and its
+https://tailwindcss.com/docs/installation/using-vite[Vite plugin].
+
+[source,shell]
+----
+npm install tailwindcss@4 @tailwindcss/vite@4
+----
+
+We add the plugin to `vite.config.js` in the project folder.
+
+[source,javascript]
+----
+include::../../../../examples/task-app/vite.config.js[]
+----
+
+In `src/style.css`, we replace the default styles with just one line.
+
+[source,css]
+----
+include::../../../../examples/task-app/src/style.css[]
+----
+
+=== Testing the Installation
+
+In `index.html`, we link our stylesheet in the `<head>`.
+
+[source,html]
+----
+include::../../../../examples/task-app/index.html[lines=7,indent=0]
+----
+
+Our new `<body>` contains just the button from Chapter 1.
+
+[source,html]
+----
+include::../../../../examples/task-app/index.html[lines=9..13,indent=0]
+----
+
+Run `npm run dev` and open the address Vite shows in the terminal.
+If we open the HTML file directly in WebStorm's browser preview,
+the Tailwind plugin doesn't run and we get a plain button again.
+With Vite, our "Add task" button looks like this.
+
+image::add-task.png[Add task button,pdfwidth=96pt]
+
+<<<
+
+=== Inspecting the Button
+
+If we inspect the button, we can see that the rendered HTML still
+contains the same five utility classes we added earlier. Below the HTML,
+we can see the CSS rule Tailwind generated for each class.
+
+.The five utility classes on our button and their CSS rules in Firefox
+image::button-rules.svg[Selected button and its CSS rules,pdfwidth=100%]
+
+Where does the padding come from? Tailwind scans our HTML for utility
+classes and generates the CSS for them. For `px-[10px]`, that's
+`padding-inline: 10px`.

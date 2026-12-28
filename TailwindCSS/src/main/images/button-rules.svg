@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="707" height="552" viewBox="0 0 707 552">
+  <defs>
+    <clipPath id="markup"><rect width="707" height="55"/></clipPath>
+    <clipPath id="rules"><rect y="55" width="707" height="497"/></clipPath>
+  </defs>
+  <g clip-path="url(#markup)">
+    <image xlink:href="firefox-inspector.png" x="-7" y="-111" width="714" height="982"/>
+  </g>
+  <g clip-path="url(#rules)">
+    <image xlink:href="firefox-inspector.png" x="-7" y="-336" width="714" height="982"/>
+  </g>
+</svg>

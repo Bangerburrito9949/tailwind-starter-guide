@@ -1,0 +1,148 @@
+== Introduction
+
+How do you style your HTML elements without leaving your HTML file?
+With Tailwind CSS, you have the power of CSS directly in your HTML file,
+which can boost your speed and productivity.
+
+=== What is Tailwind CSS?
+
+Tailwind CSS is a CSS framework that allows developers to build custom
+websites without having to write hundreds of lines of CSS.
+
+With traditional CSS, you add a class to an element and style it
+in a separate CSS file:
+
+[source,html]
+----
+<button class="cta-btn">
+  Add task
+</button>
+----
+
+[source,css]
+----
+.cta-btn {
+    background-color: blue;
+    padding: 5px 10px;
+}
+----
+
+With Tailwind CSS, you simply use the class attribute to style
+your elements directly:
+
+[source,html]
+----
+<button class="bg-[blue] py-[5px] px-[10px]">
+  Add task
+</button>
+----
+
+Both examples apply the same background colour and padding.
+However, with Tailwind CSS, there is no need to create a separate
+CSS class for the button, and you don't have to leave your HTML file.
+
+=== The Utility-First Approach
+
+As you may have noticed in the previous example, we used three
+different classes to style a single button. These classes are
+called utility classes.
+
+A utility class is a small CSS class that serves a specific purpose.
+For example, one class sets the background colour, while another
+one adds padding to an element.
+
+And if we want to change the text colour or round the corners of our
+button, we can simply add two more utility classes:
+
+[source,html]
+----
+<button class="bg-[blue] py-[5px] px-[10px] text-white rounded-lg">
+  Add task
+</button>
+----
+
+Let's take a closer look at the classes we used:
+
+* `bg-[blue]` changes the background colour to blue.
+* `px-[10px]` defines the horizontal padding.
+* `py-[5px]` defines the vertical padding.
+* `text-white` changes the text colour to white.
+* `rounded-lg` rounds the corners of an element, in our case a button.
+
+By combining multiple utility classes, we can create complex designs
+without having to write our own CSS rules.
+
+=== Advantages and Disadvantages
+
+As with any other CSS framework, Tailwind CSS comes with its
+advantages and disadvantages.
+
+==== Advantages
+
+*Faster development*
+
+One of the biggest advantages of Tailwind CSS is the speed at which
+you can style your elements. You don't have to constantly switch
+between your HTML and CSS files or come up with a name for every
+class you create.
+
+*Consistency*
+
+Tailwind CSS comes with a predefined set of colours, font sizes,
+spacing values and much more. This makes it very easy to maintain
+a consistent design across an entire website.
+
+*Less custom CSS*
+
+Since Tailwind provides thousands of utility classes, you rarely
+have to write your own CSS rules for everyday styling.
+
+==== Disadvantages
+
+*Long class attributes*
+
+As we have already seen in our example, styling a button can make
+the class attribute very long. Now imagine adding 15 utility classes
+to an element, for example to handle animations and responsive
+layouts. Your HTML code can quickly become difficult to read.
+
+*Learning curve*
+
+Even if you are already familiar with CSS, you still have to learn
+the names of the utility classes and how to use them. Especially
+in the beginning, you might find yourself constantly looking up
+classes in the Tailwind CSS documentation. On the website, press `Ctrl + K`
+to search for a specific CSS property or utility class.
+
+*Repetitive code*
+
+What if we want to use the same button on ten different pages?
+We would have to repeat the same utility classes over and over
+again. And if we decide to change the design of our button,
+we would have to update every single one of them.
+
+However, when using a framework or library like React, Angular
+or Vue, we can make use of reusable components. This allows us
+to create a single button component with our Tailwind CSS classes
+and reuse it on all ten pages. Changing one utility class changes the button on all ten pages.
+
+=== What You Will Learn
+
+Now it's time to start using Tailwind CSS ourselves.
+
+Throughout this guide, we will cover the following topics:
+
+* Setting up a Tailwind CSS project
+* Working with colours, typography, spacing and sizing
+* Creating layouts using Flexbox and Grid
+* Building responsive websites
+* Working with hover effects, transitions and animations
+* Implementing dark mode
+* Customising Tailwind CSS
+* Building a small web application
+* Using Tailwind CSS beyond the web with NativeWind
+
+To follow along with this guide, you should have a basic
+understanding of HTML, CSS and JavaScript. No previous
+experience with Tailwind CSS is required.
+

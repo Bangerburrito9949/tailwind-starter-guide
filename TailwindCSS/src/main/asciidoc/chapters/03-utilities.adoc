@@ -1,0 +1,83 @@
+== Working with Utility Classes
+
+=== Colours
+
+To change the background colour of an element, we use `bg-` followed
+by the colour. We use `text-` for the text and `border-` for the border.
+
+https://tailwindcss.com/docs/colors[Tailwind's blues] range from `blue-50` (lightest) to `blue-950` (darkest).
+
+image::blue-shades.png[Tailwind blue shades from 50 to 950,pdfwidth=100%]
+
+[source,html]
+----
+<span class="bg-blue-100 text-blue-800">POS</span>
+----
+
+For the red used in this guide's headings, we can use `bg-[#ac0e31]`
+or define our own colour in the stylesheet.
+
+[source,css]
+----
+@theme {
+  --color-school: #ac0e31;
+}
+----
+
+We can now use `bg-school`, `text-school` and `border-school` throughout our website.
+
+=== Typography
+
+We use `text-` for the https://tailwindcss.com/docs/font-size[font size] and `font-` for the weight.
+
+[small]#*Size (text-)*  xs, sm, base, lg, xl, 2xl, 3xl, 4xl, 5xl, 6xl, 7xl, 8xl, 9xl# +
+[small]#*Weight (font-)*  thin, extralight, light, normal, medium, semibold, bold, extrabold, black#
+
+[source,html]
+----
+<h2 class="text-xl font-semibold">Finish Technical Paper</h2>
+<p class="text-sm text-slate-600">Due 31 December 2026</p>
+----
+
+For the due date, `text-sm` sets the size and `text-slate-600` sets the colour.
+
+<<<
+
+=== Padding and Margin
+
+Padding is the space between the content of an element and its border.
+Margin is the space outside the border. In Tailwind we use `p-` for
+padding and `m-` for margin.
+
+We can also specify a direction. For example, `px-2` adds padding on
+the left and right, while `py-1` adds padding at the top and bottom.
+
+[source,html]
+----
+<span class="bg-blue-100 px-2 py-1 text-blue-800">POS</span>
+<h2 class="mt-3">Finish Technical Paper</h2>
+----
+
+Increasing `px-2` to `px-4` makes the label wider. Increasing the top
+margin from `mt-3` to `mt-6` moves the title further down.
+
+With Tailwind's default https://tailwindcss.com/docs/padding[spacing scale]
+and a root font size of 16 pixels, `px-10` adds *40 pixels* on each side.
+For exactly 10 pixels, we use `px-[10px]`.
+
+=== Sizing
+
+We use `w-` for the width of an element and `h-` for its height.
+For example, `w-1/2` takes up half the available width and `w-full`
+takes up all of it. We can also use a fixed value like `h-[40px]`.
+
+[source,html]
+----
+include::../../../../examples/task-app/utilities.html[lines=18..20,indent=0]
+----
+
+Here, `w-full` fills the width inside the card. The card's
+https://tailwindcss.com/docs/max-width[maximum width] is `24rem` (`max-w-sm`).
+
+.Task card with a full-width button
+image::task-card.png[Task card with a full-width button,pdfwidth=47%]
